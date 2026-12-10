@@ -64,7 +64,7 @@ AI-powered fintech dashboard for personal financial management. Fully responsive
 
 `Flutter` `Riverpod` `GoRouter` `FastAPI` `Supabase`
 
-[**→ View repository**](https://github.com/KAndresMR/hackaton_project)
+[**→ View repository**](https://github.com/KAndresMR/credynox)
 
 </td>
 <td width="50%" valign="top">
