@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Serpiente de contribuciones
         uses: Platane/snk@v3
@@ -34,13 +34,17 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
 
       - name: Juntar las imágenes
-        run: cp profile-3d-contrib/*.svg dist/
+        # dist/ la crea snk como root, por eso se junta todo en una carpeta nueva
+        run: |
+          mkdir public
+          cp dist/*.svg public/
+          cp profile-3d-contrib/profile-night-rainbow.svg profile-3d-contrib/profile-green-animate.svg public/
 
       - name: Publicar en la rama output
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: public
           keep_history: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
