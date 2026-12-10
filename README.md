@@ -132,6 +132,14 @@ Real-time person detection (HOG + SVM) and posture analysis, with a desktop app 
 ## 📈 GitHub Activity
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-night-rainbow.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-green-animate.svg">
+    <img src="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-night-rainbow.svg" width="100%" alt="3D contribution calendar with stats">
+  </picture>
+</p>
+
+<p align="center">
   <img src="https://streak-stats.demolab.com/?user=KAndresMR&theme=tokyonight&hide_border=true&background=0D1117&ring=A78BFA&fire=38BDF8&currStreakLabel=A78BFA" alt="GitHub streak">
 </p>
 
