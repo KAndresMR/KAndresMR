@@ -1,0 +1,28 @@
+<svg width="1200" height="160" viewBox="0 0 1200 160" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Thanks for stopping by &#8212; let's build something great together</title>
+<defs>
+  <linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+  <linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+  <path id="wave" d="M0 0 C 150 -22, 300 22, 450 0 S 750 -22, 900 0 S 1200 22, 1350 0 S 1650 -22, 1800 0 S 2100 22, 2400 0 V 80 H 0 Z"/>
+</defs>
+<style>
+  .msg { opacity: 0; animation: in 1.2s ease-out .3s forwards; }
+  .heart { transform-box: fill-box; transform-origin: center; animation: beat 1.4s ease-in-out infinite; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes beat { 0%,100% { transform: scale(1) } 15% { transform: scale(1.25) } 30% { transform: scale(1) } 45% { transform: scale(1.18) } }
+</style>
+<g class="msg" font-family="Verdana, Geneva, sans-serif" text-anchor="middle">
+  <text x="600" y="44" font-size="18" fill="#8B95A5">Thanks for stopping by &#8212; let's build something great together</text>
+  <text class="heart" x="600" y="76" font-size="20" fill="#A78BFA">&#9829;</text>
+</g>
+<g transform="translate(0 118)">
+  <use href="#wave" fill="url(#w1)" opacity="0.35">
+    <animateTransform attributeName="transform" type="translate" values="0 0; -900 0" dur="9s" repeatCount="indefinite"/>
+  </use>
+</g>
+<g transform="translate(0 128)">
+  <use href="#wave" fill="url(#w2)" opacity="0.5">
+    <animateTransform attributeName="transform" type="translate" values="-900 0; 0 0" dur="13s" repeatCount="indefinite"/>
+  </use>
+</g>
+</svg>

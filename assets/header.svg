@@ -1,5 +1,5 @@
-<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Andres Morocho — Flutter Developer, multiplatform apps</title>
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<title id="t">Andres Morocho — Full-stack developer · Flutter · Python · Next.js</title>
 <defs>
   <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#0A0E14"/>
@@ -13,40 +13,114 @@
     <stop offset="0%" stop-color="#38BDF8"/>
     <stop offset="100%" stop-color="#A78BFA"/>
   </linearGradient>
+  <!-- Brillo que recorre el nombre -->
+  <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#E8EAED"/>
+    <stop offset="0.42" stop-color="#E8EAED"/>
+    <stop offset="0.5" stop-color="#C4B5FD"/>
+    <stop offset="0.58" stop-color="#E8EAED"/>
+    <stop offset="1" stop-color="#E8EAED"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-1 0; 1 0; 1 0" keyTimes="0; 0.35; 1" dur="6s" begin="1.2s" repeatCount="indefinite"/>
+  </linearGradient>
+  <radialGradient id="glowViolet"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.22"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowSky"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#8B95A5" fill-opacity="0.12"/>
+  </pattern>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  <path id="thread" d="M865 134 C 900 150, 930 175, 961 204 C 985 226, 1000 240, 1018 234"/>
 </defs>
 
+<style>
+  .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .15s } .d2 { animation-delay: .55s }
+  .pill { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .p1 { animation-delay: 1.3s } .p2 { animation-delay: 1.45s } .p3 { animation-delay: 1.6s } .p4 { animation-delay: 1.75s }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.6s ease-out forwards; }
+  .dr1 { animation-delay: .4s } .dr2 { animation-delay: .7s } .dr3 { animation-delay: 1s }
+  .thread { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.2s ease-in-out 1.9s forwards; }
+  .node { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop .45s ease-out forwards, pulse 2.4s ease-in-out infinite; }
+  .n1 { animation-delay: 1.9s, 3.1s } .n2 { animation-delay: 2.4s, 3.5s } .n3 { animation-delay: 2.9s, 3.9s }
+  .skel { transform-box: fill-box; transform-origin: left center; animation: skel 2.6s ease-in-out infinite; }
+  .s2 { animation-delay: .3s } .s3 { animation-delay: .6s } .s4 { animation-delay: .9s }
+  .glyph { animation: float 9s ease-in-out infinite; }
+  .g2 { animation-delay: -3s } .g3 { animation-delay: -6s }
+  .cursor { animation: blink 1s steps(1) infinite; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: scale(1) } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  @keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.35) } }
+  @keyframes skel { 0%,100% { transform: scaleX(1); opacity: .55 } 50% { transform: scaleX(.6); opacity: .25 } }
+  @keyframes float { 0%,100% { transform: translateY(0); opacity: .10 } 50% { transform: translateY(-14px); opacity: .22 } }
+  @keyframes blink { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
+</style>
+
 <rect width="1200" height="300" fill="url(#bgGrad)"/>
+<rect width="1200" height="300" fill="url(#dots)"/>
 
-<text x="60" y="122" font-family="Verdana, Geneva, sans-serif" font-size="40" font-weight="bold" letter-spacing="1.5" fill="#E8EAED">ANDRES MOROCHO</text>
-<text x="60" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#8B95A5">Flutter developer building multiplatform apps</text>
+<!-- Halos de luz a la deriva -->
+<circle cx="900" cy="150" r="220" fill="url(#glowViolet)">
+  <animate attributeName="cx" values="900;960;900" dur="14s" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="150;120;150" dur="11s" repeatCount="indefinite"/>
+</circle>
+<circle cx="180" cy="260" r="200" fill="url(#glowSky)">
+  <animate attributeName="cx" values="180;260;180" dur="16s" repeatCount="indefinite"/>
+</circle>
 
-<rect x="60" y="174" width="90" height="4" rx="2" fill="url(#barGrad)"/>
+<!-- Símbolos de código flotando -->
+<g font-family="Consolas, 'Courier New', monospace" font-size="22" fill="#A78BFA">
+  <text class="glyph" x="560" y="70">&lt;/&gt;</text>
+  <text class="glyph g2" x="640" y="250" fill="#38BDF8">{ }</text>
+  <text class="glyph g3" x="1110" y="70">=&gt;</text>
+</g>
+
+<!-- Texto -->
+<g class="fade-up d1">
+  <text x="60" y="122" font-family="Verdana, Geneva, sans-serif" font-size="40" font-weight="bold" letter-spacing="1.5" fill="url(#nameGrad)">ANDRES MOROCHO</text>
+</g>
+<g class="fade-up d2">
+  <text x="60" y="158" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#8B95A5">Full-stack developer · building multiplatform apps<tspan class="cursor" fill="#38BDF8"> ▍</tspan></text>
+</g>
+
+<rect x="60" y="174" width="0" height="4" rx="2" fill="url(#barGrad)">
+  <animate attributeName="width" from="0" to="90" begin="0.9s" dur="0.7s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1"/>
+</rect>
 
 <g font-family="Verdana, Geneva, sans-serif" font-size="12" letter-spacing="1" fill="#8FD8FF">
-  <rect x="60" y="204" width="86" height="30" rx="15" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
-  <text x="103" y="223" text-anchor="middle">MOBILE</text>
-
-  <rect x="158" y="204" width="86" height="30" rx="15" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
-  <text x="201" y="223" text-anchor="middle">TABLET</text>
-
-  <rect x="256" y="204" width="100" height="30" rx="15" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
-  <text x="306" y="223" text-anchor="middle">DESKTOP</text>
+  <g class="pill p1"><rect x="60" y="204" width="86" height="30" rx="15" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/><text x="103" y="223" text-anchor="middle">MOBILE</text></g>
+  <g class="pill p2"><rect x="158" y="204" width="70" height="30" rx="15" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/><text x="193" y="223" text-anchor="middle">WEB</text></g>
+  <g class="pill p3"><rect x="240" y="204" width="100" height="30" rx="15" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/><text x="290" y="223" text-anchor="middle">BACKEND</text></g>
+  <g class="pill p4" fill="#C4B5FD"><rect x="352" y="204" width="56" height="30" rx="15" fill="#A78BFA" fill-opacity="0.08" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="1.2"/><text x="380" y="223" text-anchor="middle">AI</text></g>
 </g>
 
+<!-- Dispositivos que se dibujan solos -->
 <g fill="none" stroke-linecap="round">
-  <rect x="760" y="68" width="210" height="132" rx="10" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="2"/>
-  <rect x="838" y="200" width="54" height="8" rx="3" stroke="#A78BFA" stroke-opacity="0.4" stroke-width="2"/>
+  <rect class="draw dr1" x="760" y="68" width="210" height="132" rx="10" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="2"/>
+  <rect class="draw dr1" x="838" y="200" width="54" height="8" rx="3" stroke="#A78BFA" stroke-opacity="0.4" stroke-width="2"/>
+  <rect class="draw dr2" x="905" y="128" width="112" height="152" rx="16" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2"/>
+  <rect class="draw dr3" x="985" y="168" width="66" height="132" rx="18" stroke="#38BDF8" stroke-opacity="0.9" stroke-width="2.4"/>
+</g>
+<circle cx="961" cy="146" r="2.5" fill="#38BDF8" fill-opacity="0.6"/>
+<rect x="1006" y="284" width="24" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.7"/>
 
-  <rect x="905" y="128" width="112" height="152" rx="16" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2"/>
-  <circle cx="961" cy="146" r="2.5" fill="#38BDF8" fill-opacity="0.6" stroke="none"/>
-
-  <rect x="985" y="168" width="66" height="132" rx="18" stroke="#38BDF8" stroke-opacity="0.9" stroke-width="2.4"/>
-  <rect x="1006" y="284" width="24" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.7" stroke="none"/>
+<!-- UI "cargando" dentro de las pantallas -->
+<g fill="#A78BFA" fill-opacity="0.5">
+  <rect class="skel" x="778" y="86" width="110" height="8" rx="4"/>
+  <rect class="skel s2" x="778" y="104" width="70" height="8" rx="4"/>
+  <rect class="skel s3" x="778" y="122" width="60" height="40" rx="6" fill="#38BDF8" fill-opacity="0.35"/>
+</g>
+<g fill="#38BDF8" fill-opacity="0.5">
+  <rect class="skel s4" x="997" y="190" width="42" height="6" rx="3"/>
+  <rect class="skel s2" x="997" y="204" width="30" height="6" rx="3"/>
 </g>
 
-<path d="M865 134 C 900 150, 930 175, 961 204 C 985 226, 1000 240, 1018 234" fill="none" stroke="url(#threadGrad)" stroke-width="2.5" stroke-linecap="round"/>
-
-<circle cx="865" cy="134" r="4.5" fill="#A78BFA"/>
-<circle cx="961" cy="204" r="4.5" fill="#8FA9E8"/>
-<circle cx="1018" cy="234" r="4.5" fill="#38BDF8"/>
+<!-- Hilo que conecta los dispositivos y punto de datos que lo recorre -->
+<use href="#thread" class="thread" fill="none" stroke="url(#threadGrad)" stroke-width="2.5" stroke-linecap="round"/>
+<circle r="7" fill="#C4B5FD" filter="url(#blur)" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.1;0.85;1" dur="2.6s" begin="3.2s" repeatCount="indefinite"/>
+  <animateMotion dur="2.6s" begin="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#thread"/></animateMotion>
+</circle>
+<circle class="node n1" cx="865" cy="134" r="4.5" fill="#A78BFA"/>
+<circle class="node n2" cx="961" cy="204" r="4.5" fill="#8FA9E8"/>
+<circle class="node n3" cx="1018" cy="234" r="4.5" fill="#38BDF8"/>
 </svg>
