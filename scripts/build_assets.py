@@ -157,7 +157,86 @@ def build_about() -> str:
     )
 
 
+# -------------------------------------------------------------- journey.svg
+# Hitos sacados de las fechas reales de los repos.
+SANS = "Verdana, Geneva, sans-serif"
+JOURNEY = [
+    ("2023", "Foundations", "#7DD3FC", ["Java & OOP", "Pharmacy transactional system", "Git & GitHub"]),
+    ("2024", "Web Development", "#93C5FD", ["HTML, CSS & JavaScript sites", "Angular + Firebase apps", "Jakarta EE & Spring Boot APIs"]),
+    ("2025", "Distributed & Cloud", "#C4B5FD", ["Docker, Kubernetes, WebSockets", "Real-time chat app", "Flutter & Stripe payments", "Machine learning basics"]),
+    ("2026", "AI, Vision & Product", "#A78BFA", ["Computer vision with OpenCV", "AI inventory agent (OCR + LLMs)", "CredyNox at a hackathon", "Parallel computing with CUDA", "Thesis: Misión Down"]),
+]
+
+
+def build_journey() -> str:
+    w, h, ly = 1200, 384, 116
+    xs = [150 + i * 300 for i in range(len(JOURNEY))]
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">',
+        "<title>My journey: " + escape(" · ".join(f"{y} {t}: {', '.join(it)}" for y, t, _, it in JOURNEY)) + "</title>",
+        '<defs><linearGradient id="jl" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>',
+        "<style>.f{opacity:0;animation:f .6s ease-out forwards}@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"
+        ".pulse{transform-box:fill-box;transform-origin:center;animation:p 1.8s ease-out infinite}@keyframes p{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}</style>",
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="#0D1117" stroke="#30363D"/>',
+        f'<text x="40" y="44" font-family="{SANS}" font-size="13" letter-spacing="3" fill="#8B95A5">MY JOURNEY</text>',
+        f'<line x1="{xs[0]}" y1="{ly}" x2="{xs[-1]}" y2="{ly}" stroke="#21262D" stroke-width="4" stroke-linecap="round"/>',
+        f'<line x1="{xs[0]}" y1="{ly}" x2="{xs[0]}" y2="{ly}" stroke="url(#jl)" stroke-width="4" stroke-linecap="round">'
+        f'<animate attributeName="x2" from="{xs[0]}" to="{xs[-1]}" begin="0.3s" dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/></line>',
+    ]
+    for i, (anio, titulo, color, items) in enumerate(JOURNEY):
+        x, t = xs[i], 0.3 + i * 0.8
+        ultimo = i == len(JOURNEY) - 1
+        if ultimo:  # el año actual "late"
+            out.append(f'<circle class="pulse" cx="{x}" cy="{ly}" r="9" fill="{color}" style="animation-delay:{t + .4:.1f}s"/>')
+        out.append(
+            f'<circle cx="{x}" cy="{ly}" r="0" fill="#0D1117" stroke="{color}" stroke-width="3">'
+            f'<animate attributeName="r" values="0;12;9" keyTimes="0;.6;1" begin="{t:.1f}s" dur=".5s" fill="freeze"/></circle>'
+            f'<circle cx="{x}" cy="{ly}" r="0" fill="{color}"><animate attributeName="r" from="0" to="4" begin="{t + .2:.1f}s" dur=".3s" fill="freeze"/></circle>'
+        )
+        g = [f'<g class="f" style="animation-delay:{t + .15:.2f}s" font-family="{SANS}" text-anchor="middle">',
+             f'<text x="{x}" y="{ly - 26}" font-size="20" font-weight="bold" fill="{color}">{anio}</text>',
+             f'<text x="{x}" y="{ly + 44}" font-size="15" font-weight="bold" fill="#E8EAED">{escape(titulo)}</text>']
+        for j, it in enumerate(items):
+            g.append(f'<text x="{x}" y="{ly + 74 + j * 24}" font-size="12.5" fill="#8B95A5">{escape(it)}</text>')
+        if ultimo:
+            g.append(f'<text x="{x}" y="{ly + 74 + len(items) * 24 + 6}" font-size="11" letter-spacing="2" fill="#4ADE80">● NOW</text>')
+        g.append("</g>")
+        out.append("".join(g))
+    out.append("</svg>")
+    return "".join(out)
+
+
+# ----------------------------------------------------------- highlights.svg
+HIGHLIGHTS = [(70, "+", "Repositories"), (30, "+", "Technologies"), (3, "+", "Years coding"), (1, "", "Hackathon")]
+
+
+def build_highlights() -> str:
+    w, h, frames, dur = 1200, 140, 14, 1.4
+    col = w / len(HIGHLIGHTS)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">',
+           "<title>" + escape(" · ".join(f"{n}{s} {t}" for n, s, t in HIGHLIGHTS)) + "</title>",
+           '<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>']
+    for i, (n, suf, label) in enumerate(HIGHLIGHTS):
+        cx, base = col * i + col / 2, 0.3 + i * 0.2
+        x0 = col * i + 14
+        out.append(f'<rect x="{x0:.0f}" y="8" width="{col - 28:.0f}" height="{h - 16}" rx="14" fill="#0D1117" stroke="#30363D"/>')
+        # Conteo animado: cada valor intermedio es un texto que se muestra un instante
+        valores = sorted({round(n * k / frames) for k in range(1, frames + 1)} | {0})
+        paso = dur / len(valores)
+        for k, v in enumerate(valores):
+            ini = base + k * paso
+            final = v == n
+            anim = (f'<set attributeName="opacity" to="1" begin="{ini:.2f}s" fill="freeze"/>' if final else
+                    f'<set attributeName="opacity" to="1" begin="{ini:.2f}s" dur="{paso:.3f}s"/>')
+            out.append(f'<text x="{cx:.0f}" y="72" text-anchor="middle" font-family="{SANS}" font-size="40" font-weight="bold" '
+                       f'fill="url(#hg)" opacity="0">{v}{suf if final else ""}{anim}</text>')
+        out.append(f'<text x="{cx:.0f}" y="104" text-anchor="middle" font-family="{SANS}" font-size="13" letter-spacing="2" fill="#8B95A5" opacity="0">'
+                   f'{escape(label.upper())}<animate attributeName="opacity" from="0" to="1" begin="{base:.2f}s" dur=".6s" fill="freeze"/></text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 if __name__ == "__main__":
-    (ASSETS / "typing.svg").write_text(build_typing(), encoding="utf-8")
-    (ASSETS / "about.svg").write_text(build_about(), encoding="utf-8")
-    print("Generados typing.svg y about.svg")
+    for nombre, fn in [("typing", build_typing), ("about", build_about), ("journey", build_journey), ("highlights", build_highlights)]:
+        (ASSETS / f"{nombre}.svg").write_text(fn(), encoding="utf-8")
+    print("Generados typing, about, journey y highlights")

@@ -15,6 +15,10 @@
   <a href="https://github.com/KAndresMR?tab=followers"><img src="https://img.shields.io/github/followers/KAndresMR?style=flat-square&color=38BDF8&label=followers" alt="GitHub followers"></a>
 </p>
 
+<p align="center">
+  <img src="./assets/highlights.svg" width="100%" alt="70+ repositories · 30+ technologies · 3+ years coding · 1 hackathon">
+</p>
+
 -------------------
 
 ## 👨‍💻 About Me
@@ -38,6 +42,14 @@ I'm a **full-stack developer** in the final semester of Computer Science at the 
 - 📌 Open to freelance work and new challenges
 
 </details>
+
+-------------------
+
+## 🚀 My Journey
+
+<p align="center">
+  <img src="./assets/journey.svg" width="100%" alt="2023 Foundations (Java, OOP) · 2024 Web development (Angular, Jakarta EE, Spring Boot) · 2025 Distributed & cloud (Docker, Kubernetes, Flutter) · 2026 AI, vision & product (OpenCV, CUDA, thesis Misión Down)">
+</p>
 
 -------------------
 
@@ -118,6 +130,14 @@ Real-time person detection (HOG + SVM) and posture analysis, with a desktop app 
 -------------------
 
 ## 📈 GitHub Activity
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-night-rainbow.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-green-animate.svg">
+    <img src="https://raw.githubusercontent.com/KAndresMR/KAndresMR/output/profile-night-rainbow.svg" width="100%" alt="3D contribution calendar with stats">
+  </picture>
+</p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=KAndresMR&theme=tokyonight&hide_border=true&background=0D1117&ring=A78BFA&fire=38BDF8&currStreakLabel=A78BFA" alt="GitHub streak">
